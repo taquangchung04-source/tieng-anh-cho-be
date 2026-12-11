@@ -119,7 +119,7 @@ export default function LessonPlayer({
       <div className="fixed inset-0 z-50 flex items-center justify-center bg-sky-100/95 backdrop-blur-sm p-4">
         <div className="w-full max-w-md rounded-3xl bg-white p-7 shadow-xl border-2 border-amber-200 text-center">
           <img
-            src="/mascot-owl-cheer.jpg"
+            src="./mascot-owl-cheer.jpg"
             alt="Cú Mèo Thông Thái ăn mừng"
             className="w-24 h-24 rounded-full object-cover mx-auto mb-3 border-4 border-amber-200 shadow-md animate-float"
           />
@@ -351,7 +351,7 @@ export default function LessonPlayer({
           >
             <div className="flex items-start gap-3">
               <img
-                src={status === 'correct' ? '/mascot-owl-cheer.jpg' : '/mascot-owl-hint.jpg'}
+                src={status === 'correct' ? './mascot-owl-cheer.jpg' : './mascot-owl-hint.jpg'}
                 alt="Cú Mèo Thông Thái"
                 className="w-16 h-16 rounded-2xl object-cover shrink-0 border-2 border-white shadow-sm"
               />

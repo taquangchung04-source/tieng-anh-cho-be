@@ -162,7 +162,7 @@ export default function HomePage() {
       <aside className="hidden md:flex md:w-64 lg:w-68 flex-col bg-white/90 backdrop-blur border-r border-sky-100 p-4 sticky top-0 h-screen shrink-0">
         <div className="flex items-center gap-3 px-2 mb-6">
           <img
-            src="/mascot-owl.jpg"
+            src="./mascot-owl.jpg"
             alt="Cú Mèo Thông Thái"
             className="w-12 h-12 rounded-2xl object-cover border-2 border-amber-200 shadow-sm"
           />
