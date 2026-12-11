@@ -12,6 +12,7 @@ export const metadata: Metadata = {
   title: 'Tiếng Anh Cho Bé – Tiếng Anh Lớp 1–5 theo SGK Global Success',
   description:
     'Tiếng Anh Cho Bé Lớp 1–5! Bám sát SGK Global Success, luyện nghe phát âm chuẩn, phản xạ từ vựng, thi thử Cambridge Starters · Movers · Flyers và báo cáo gửi Zalo.',
+  manifest: '/manifest.json',
 };
 
 export default function RootLayout({

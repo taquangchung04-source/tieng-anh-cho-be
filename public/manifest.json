@@ -1,0 +1,16 @@
+{
+  "name": "Tiếng Anh Cho Bé – Lớp 1–5",
+  "short_name": "Tiếng Anh Cho Bé",
+  "description": "Ứng dụng học Tiếng Anh tiểu học Lớp 1–5 theo SGK Global Success cùng Cú Mèo Thông Thái.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#e0f2fe",
+  "theme_color": "#0ea5e9",
+  "icons": [
+    {
+      "src": "/mascot-owl.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}

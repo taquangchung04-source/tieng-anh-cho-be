@@ -15,6 +15,8 @@ import {
   Gift,
   CheckCircle2,
   ShieldCheck,
+  Mic,
+  PartyPopper,
 } from 'lucide-react';
 import {
   EXAMS_CATALOG,
@@ -30,8 +32,10 @@ import LessonPlayer from '@/components/LessonPlayer';
 import SpeedVocab from '@/components/SpeedVocab';
 import StickerAlbum from '@/components/StickerAlbum';
 import ParentReport from '@/components/ParentReport';
+import BalloonPop from '@/components/BalloonPop';
+import MSpeakPractice from '@/components/MSpeakPractice';
 
-type TabKey = 'map' | 'speed' | 'exam' | 'album' | 'report';
+type TabKey = 'map' | 'speed' | 'balloon' | 'mspeak' | 'exam' | 'album' | 'report';
 
 interface ActiveSession {
   id: string;
@@ -144,6 +148,8 @@ export default function HomePage() {
 
   const navItems: { key: TabKey; label: string; icon: React.ReactNode }[] = [
     { key: 'map', label: 'Bản đồ', icon: <Map className="w-5 h-5" /> },
+    { key: 'balloon', label: 'Bóng bay', icon: <PartyPopper className="w-5 h-5" /> },
+    { key: 'mspeak', label: 'M-Speak', icon: <Mic className="w-5 h-5" /> },
     { key: 'speed', label: 'Phản xạ', icon: <Zap className="w-5 h-5" /> },
     { key: 'exam', label: 'Thi thử', icon: <Trophy className="w-5 h-5" /> },
     { key: 'album', label: 'Sticker', icon: <Sparkles className="w-5 h-5" /> },
@@ -429,6 +435,19 @@ export default function HomePage() {
           {activeTab === 'speed' && (
             <SpeedVocab
               onEarnCoins={(coins) => setState((prev) => ({ ...prev, coins: prev.coins + coins }))}
+            />
+          )}
+
+          {activeTab === 'balloon' && (
+            <BalloonPop
+              onEarnCoins={(coins) => setState((prev) => ({ ...prev, coins: prev.coins + coins }))}
+              onPopCorrect={() => {}}
+            />
+          )}
+
+          {activeTab === 'mspeak' && (
+            <MSpeakPractice
+              onCompleteOne={() => setState((prev) => ({ ...prev, coins: prev.coins + 10 }))}
             />
           )}
 
