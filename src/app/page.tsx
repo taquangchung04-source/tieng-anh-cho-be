@@ -34,8 +34,9 @@ import StickerAlbum from '@/components/StickerAlbum';
 import ParentReport from '@/components/ParentReport';
 import BalloonPop from '@/components/BalloonPop';
 import MSpeakPractice from '@/components/MSpeakPractice';
+import ExtraFeatures from '@/components/ExtraFeatures';
 
-type TabKey = 'map' | 'speed' | 'balloon' | 'mspeak' | 'exam' | 'album' | 'report';
+type TabKey = 'map' | 'balloon' | 'mspeak' | 'extra' | 'speed' | 'exam' | 'album' | 'report';
 
 interface ActiveSession {
   id: string;
@@ -150,6 +151,7 @@ export default function HomePage() {
     { key: 'map', label: 'Bản đồ', icon: <Map className="w-5 h-5" /> },
     { key: 'balloon', label: 'Bóng bay', icon: <PartyPopper className="w-5 h-5" /> },
     { key: 'mspeak', label: 'M-Speak', icon: <Mic className="w-5 h-5" /> },
+    { key: 'extra', label: 'Mở rộng', icon: <Gift className="w-5 h-5" /> },
     { key: 'speed', label: 'Phản xạ', icon: <Zap className="w-5 h-5" /> },
     { key: 'exam', label: 'Thi thử', icon: <Trophy className="w-5 h-5" /> },
     { key: 'album', label: 'Sticker', icon: <Sparkles className="w-5 h-5" /> },
@@ -448,6 +450,12 @@ export default function HomePage() {
           {activeTab === 'mspeak' && (
             <MSpeakPractice
               onCompleteOne={() => setState((prev) => ({ ...prev, coins: prev.coins + 10 }))}
+            />
+          )}
+
+          {activeTab === 'extra' && (
+            <ExtraFeatures
+              onEarnCoins={(coins) => setState((prev) => ({ ...prev, coins: prev.coins + coins }))}
             />
           )}
 
