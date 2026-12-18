@@ -131,7 +131,7 @@ export default function ParentReport({
               setPinError(false);
             }}
             placeholder="Nhập 1234"
-            className="w-full text-center tracking-[0.5em] text-2xl font-black rounded-2xl border-2 border-slate-200 focus:border-sky-400 outline-none py-3"
+            className="w-full text-center tracking-[0.5em] text-2xl font-black placeholder:tracking-normal placeholder:text-base placeholder:font-bold rounded-2xl border-2 border-slate-200 focus:border-sky-400 outline-none py-3"
           />
           {pinError && <p className="text-xs font-bold text-rose-500">Mã PIN chưa đúng (thử 1234 nhé).</p>}
           <button
@@ -202,7 +202,7 @@ export default function ParentReport({
           <h3 className="font-black text-slate-800 mb-4">Thời gian học 14 ngày qua (phút)</h3>
           <div className="flex items-end justify-between gap-1.5 h-36 pt-4">
             {DEMO_14_DAYS.map((mins, i) => (
-              <div key={i} className="flex-1 flex flex-col items-center gap-1">
+              <div key={i} className="flex-1 h-full flex flex-col justify-end items-center gap-1">
                 <div
                   className={`w-full rounded-t-lg transition-all ${
                     mins > 0 ? 'bg-gradient-to-t from-sky-500 to-emerald-400' : 'bg-slate-100'

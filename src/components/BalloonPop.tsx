@@ -77,7 +77,7 @@ export default function BalloonPop({ onEarnCoins, onPopCorrect }: BalloonPopProp
           onClick={() => speakEnglish(round.target.word)}
           className="btn-3d-sky rounded-2xl px-4 py-2.5 text-sm font-extrabold inline-flex items-center gap-2 cursor-pointer"
         >
-          <Volume2 className="w-4 h-4" /> Nghe lại: {round.target.word}
+          <Volume2 className="w-4 h-4" /> Nghe lại từ
         </button>
       </div>
 

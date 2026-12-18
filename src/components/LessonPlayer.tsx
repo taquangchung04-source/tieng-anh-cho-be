@@ -48,6 +48,15 @@ export default function LessonPlayer({
     return () => stopSpeaking();
   }, [currentIndex, finished, soundEnabled, currentQuestion]);
 
+  // Lock background page scroll while LessonPlayer overlay is open
+  useEffect(() => {
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, []);
+
   // Escape key closes exit confirm modal
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => {
@@ -276,7 +285,9 @@ export default function LessonPlayer({
                     className={`rounded-2xl p-4 text-center flex flex-col items-center justify-center gap-1.5 cursor-pointer transition ${stateClass}`}
                   >
                     {opt.emoji && <span className="text-4xl sm:text-5xl">{opt.emoji}</span>}
-                    <span className="text-lg font-extrabold">{opt.label}</span>
+                    {(currentQuestion.type !== 'listen-image' || status !== 'idle') && (
+                      <span className="text-lg font-extrabold">{opt.label}</span>
+                    )}
                     {opt.sublabel && <span className="text-xs font-semibold text-slate-500">{opt.sublabel}</span>}
                   </button>
                 );

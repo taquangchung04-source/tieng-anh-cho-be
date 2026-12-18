@@ -470,7 +470,7 @@ export default function ExtraFeatures({ onEarnCoins }: ExtraFeaturesProps) {
                   onClick={() => speakEnglish(coTarget.word)}
                   className="btn-3d-sky rounded-2xl px-6 py-3 font-black text-base inline-flex items-center gap-2 cursor-pointer"
                 >
-                  <Volume2 className="w-5 h-5" /> Nghe từ: {coTarget.word}
+                  <Volume2 className="w-5 h-5" /> Nghe từ cần chọn
                 </button>
               </div>
               <div className="grid grid-cols-2 gap-3">

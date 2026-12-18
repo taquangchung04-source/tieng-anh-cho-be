@@ -44,7 +44,9 @@ export default function MSpeakPractice({ onCompleteOne }: MSpeakPracticeProps) {
         : '💪 Bé đọc khá tốt! Bấm vào từ màu cam để nghe chậm và đọc lại nhé.'
     );
     playSFX('ting');
-    onCompleteOne();
+    if (!simulate) {
+      onCompleteOne();
+    }
   };
 
   const startMic = () => {
