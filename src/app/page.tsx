@@ -35,8 +35,9 @@ import ParentReport from '@/components/ParentReport';
 import BalloonPop from '@/components/BalloonPop';
 import MSpeakPractice from '@/components/MSpeakPractice';
 import ExtraFeatures from '@/components/ExtraFeatures';
+import G1Term1Revision from '@/components/G1Term1Revision';
 
-type TabKey = 'map' | 'balloon' | 'mspeak' | 'extra' | 'speed' | 'exam' | 'album' | 'report';
+type TabKey = 'map' | 'revision' | 'balloon' | 'mspeak' | 'extra' | 'speed' | 'exam' | 'album' | 'report';
 
 interface ActiveSession {
   id: string;
@@ -149,6 +150,7 @@ export default function HomePage() {
 
   const navItems: { key: TabKey; label: string; icon: React.ReactNode }[] = [
     { key: 'map', label: 'Bản đồ', icon: <Map className="w-5 h-5" /> },
+    { key: 'revision', label: 'Ôn HK1', icon: <CheckCircle2 className="w-5 h-5" /> },
     { key: 'balloon', label: 'Bóng bay', icon: <PartyPopper className="w-5 h-5" /> },
     { key: 'mspeak', label: 'M-Speak', icon: <Mic className="w-5 h-5" /> },
     { key: 'extra', label: 'Mở rộng', icon: <Gift className="w-5 h-5" /> },
@@ -453,6 +455,12 @@ export default function HomePage() {
             />
           )}
 
+          {activeTab === 'revision' && (
+            <G1Term1Revision
+              onEarnCoins={(coins) => setState((prev) => ({ ...prev, coins: prev.coins + coins }))}
+            />
+          )}
+
           {activeTab === 'extra' && (
             <ExtraFeatures
               onEarnCoins={(coins) => setState((prev) => ({ ...prev, coins: prev.coins + coins }))}
@@ -575,7 +583,7 @@ export default function HomePage() {
       {/* Mobile Bottom Navigation (5 compact tabs in 1 row) */}
       <nav className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur border-t border-slate-200 px-2 py-1.5 grid grid-cols-5 gap-1">
         {navItems
-          .filter((item) => ['map', 'balloon', 'mspeak', 'extra', 'report'].includes(item.key))
+          .filter((item) => ['map', 'revision', 'mspeak', 'extra', 'report'].includes(item.key))
           .map((item) => {
             const active = activeTab === item.key;
             return (
